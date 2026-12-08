@@ -1,0 +1,10 @@
+{
+  "name": "b2b-lead-enrichment-pipeline",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Chain Google Maps local search -> Company Domain Email Finder -> Disposable Email & MX Validator in one clean Node.js / Python / n8n pipeline.",
+  "scripts": {
+    "start": "node --env-file=.env --experimental-strip-types index.ts"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,114 @@
+{
+  "name": "Logiover — Company Domain to Email & Socials Finder",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual-1",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://company-domain-to-email-socials-finder.p.rapidapi.com/enrich?domain=stripe.com",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "={{ $env.RAPIDAPI_KEY }}"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "company-domain-to-email-socials-finder.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "http-rapidapi-2",
+      "name": "Company Domain to Email & Socials Finder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-1",
+              "name": "success",
+              "value": "={{ $json.success }}",
+              "type": "boolean"
+            },
+            {
+              "id": "field-2",
+              "name": "execution_ms",
+              "value": "={{ $json.meta.execution_ms }}",
+              "type": "number"
+            },
+            {
+              "id": "field-3",
+              "name": "data",
+              "value": "={{ $json.data }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-extract-3",
+      "name": "Extract Clean Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        740,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Company Domain to Email & Socials Finder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Domain to Email & Socials Finder": {
+      "main": [
+        [
+          {
+            "node": "Extract Clean Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "provider": "logiover",
+    "hubUrl": "https://rapidapi.com/logiover/api/company-domain-to-email-socials-finder",
+    "docsUrl": "https://logiover.com/apis/company-domain-to-email-socials-finder/"
+  }
+}
